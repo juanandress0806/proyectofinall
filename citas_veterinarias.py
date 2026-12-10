@@ -27,6 +27,8 @@ while opcion != "8":
     print("3. Agendar cita")
     print("4. Mostrar agenda")
     print("5. Modificar responsable de una mascota")
+    print("6. Cancelar cita")
+    print("7. Resumen")
     print("8. Salir")
     opcion = input("Elige una opción: ")
 
@@ -173,11 +175,54 @@ while opcion != "8":
                 responsables[pos] = nuevo
                 print("Después -> Mascota:", nombres[pos], "| Responsable:", responsables[pos])
 
+    # ---------- 6. Cancelar cita ----------
+    elif opcion == "6":
+        hora = input("Hora de la cita a cancelar (8, 9, 10 u 11): ").strip()
+        while hora not in horas_validas:
+            hora = input("Hora no válida. Elige 8, 9, 10 u 11: ").strip()
+        h = int(hora) - 8
+
+        if cita_mascota[h] == "":
+            print("Ese horario no tiene ninguna cita.")
+        else:
+            print("Antes -> Horario:", horarios[h], "| Estado: activa | Mascota:", cita_mascota[h],
+                  "| Servicio:", cita_servicio[h])
+            cita_mascota[h] = ""
+            cita_servicio[h] = ""
+            cita_adicional[h] = 0.0
+            print("Después -> Horario:", horarios[h], "| Estado: libre")
+
+    # ---------- 7. Resumen ----------
+    elif opcion == "7":
+        activas = 0
+        total_estimado = 0
+        horarios_activos = ""
+        horarios_libres = ""
+        cantidad = [0, 0, 0]
+
+        for j in range(4):
+            if cita_mascota[j] == "":
+                horarios_libres = horarios_libres + horarios[j] + "  "
+            else:
+                activas = activas + 1
+                horarios_activos = horarios_activos + horarios[j] + "  "
+                for k in range(3):
+                    if servicios[k] == cita_servicio[j]:
+                        cantidad[k] = cantidad[k] + 1
+                        total_estimado = total_estimado + precios[k] + cita_adicional[j]
+
+        print("--- Resumen ---")
+        print("Citas activas:", activas)
+        print("Horarios con cita:", horarios_activos)
+        print("Horarios libres:", horarios_libres)
+        print("Total estimado:", total_estimado)
+        print("Cantidad por servicio:")
+        for k in range(3):
+            print(" -", servicios[k], ":", cantidad[k])
+
     # ---------- 8. Salir ----------
     elif opcion == "8":
         print("Programa finalizado.")
 
     else:
         print("Opción no válida. Elige un número del 1 al 8.")
- 
-  
